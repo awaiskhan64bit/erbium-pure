@@ -13,6 +13,9 @@ cssparser = "0.38"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 boa_engine = "0.22"
+# net: blocking HTTP(S) client. rustls uses the ring provider, not aws-lc-rs (C build).
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 
 [profile.release]
 lto = true
