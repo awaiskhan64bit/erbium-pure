@@ -6,6 +6,10 @@ description = "A fully Rust browser: no Chromium, no webview"
 
 [dependencies]
 tao = "0.38"
+# net: blocking HTTP(S) client. rustls is configured with the ring provider
+# instead of ureq's default aws-lc-rs, which is a C/CMake build.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 
 [profile.release]
 lto = true
