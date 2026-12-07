@@ -5,6 +5,7 @@ edition = "2021"
 description = "A fully Rust browser: no Chromium, no webview"
 
 [dependencies]
+boa_engine = "0.22.0"
 tao = "0.38"
 
 [profile.release]
