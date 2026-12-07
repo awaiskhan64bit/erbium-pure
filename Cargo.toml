@@ -1,0 +1,12 @@
+[package]
+name = "erbium"
+version = "0.1.0"
+edition = "2021"
+description = "A fully Rust browser: no Chromium, no webview"
+
+[dependencies]
+tao = "0.38"
+
+[profile.release]
+lto = true
+codegen-units = 1
